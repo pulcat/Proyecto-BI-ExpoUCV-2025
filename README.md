@@ -26,6 +26,6 @@ Proyecto realizado para la asignatura "Bussiness Inteligence" (Semestre 2025-2, 
 
 Developers:
 
-Arturo Milan
-Marcel Mejías
-María Miranda
+- Arturo Milan
+- Marcel Mejías
+- María Miranda
