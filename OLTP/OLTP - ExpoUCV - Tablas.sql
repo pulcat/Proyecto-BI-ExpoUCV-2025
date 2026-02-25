@@ -13,7 +13,7 @@ CREATE TABLE pais (
 CREATE TABLE ciudad (
     cod_ciudad SERIAL PRIMARY KEY,
     cod_pais INT,    
-    nb_pais VARCHAR(100) NOT NULL,
+    nb_ciudad VARCHAR(100) NOT NULL,
     CONSTRAINT fk_pais
         FOREIGN KEY (cod_pais)
         REFERENCES pais(cod_pais)
