@@ -1,7 +1,7 @@
 CREATE TABLE cliente (
     cod_cliente SERIAL PRIMARY KEY,
     nb_cliente VARCHAR(100) NOT NULL,
-    cl_rif VARCHAR(20) NOT NULL,
+    cl_rif VARCHAR(40) NOT NULL,
     telefono VARCHAR(20),
     email VARCHAR(255),
     direccion TEXT
