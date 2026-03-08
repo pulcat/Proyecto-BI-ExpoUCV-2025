@@ -145,16 +145,4 @@ CREATE TABLE entrada (
         REFERENCES leyenda_estrellas(cod_leyenda_estrellas)
 );
 
-SET search_path TO EXPOUCV_DW_30514210;
-
---Para practica
-CREATE TABLE DIM_SEDE (
-    SK_SEDE SERIAL PRIMARY KEY,
-    COD_PAIS NUMERIC,
-    NB_PAIS VARCHAR(100),
-    COD_CIUDAD NUMERIC,
-    NB_CIUDAD VARCHAR(100),
-    COD_SEDE NUMERIC,
-    NB_SEDE VARCHAR(100)
-);
 
