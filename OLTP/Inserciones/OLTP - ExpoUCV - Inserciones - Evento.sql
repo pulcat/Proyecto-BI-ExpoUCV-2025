@@ -1,4 +1,4 @@
-INSERT INTO evento (nb_evento, fecha_inicio, fecha_fin, descripcion, email, cod_sede, cod_tipo_evento) VALUES 
+INSERT INTO "expoucv_30514210".evento (nb_evento, fecha_inicio, fecha_fin, descripcion, email, cod_sede, cod_tipo_evento) VALUES 
 -- VENEZUELA: SEDE 1 (Caracas - Capital) - 6 Eventos
 ('ExpoUCV Innovación 2014', '2014-05-10', '2014-05-17', 'Primera edición de innovación tecnológica.', 'contacto@expoucv.com', 1, 3),
 ('ExpoUCV Innovación 2016', '2016-05-12', '2016-05-19', 'Segunda edición de innovación tecnológica.', 'contacto@expoucv.com', 1, 3),

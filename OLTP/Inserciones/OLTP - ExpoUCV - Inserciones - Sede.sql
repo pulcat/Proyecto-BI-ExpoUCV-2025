@@ -1,4 +1,4 @@
-INSERT INTO sede (nb_sede, cod_ciudad) VALUES 
+INSERT INTO "expoucv_30514210".sede (nb_sede, cod_ciudad) VALUES 
 -- VENEZUELA (Ciudades 1 a 4)
 ('ExpoUCV Capital Caracas', 1),        -- Caracas (Ciudad 1)
 ('Centro de Convenciones UCV-Libertador', 1), -- Caracas (Ciudad 1)

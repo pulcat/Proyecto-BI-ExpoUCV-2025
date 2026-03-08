@@ -1,4 +1,4 @@
-INSERT INTO ciudad (cod_pais, nb_ciudad) VALUES 
+INSERT INTO "expoucv_30514210".ciudad (cod_pais, nb_ciudad) VALUES 
 -- VENEZUELA (País 1) - 4 ciudades
 (1, 'Caracas'), (1, 'Valencia'), (1, 'Maracaibo'), (1, 'Barquisimeto'),
 

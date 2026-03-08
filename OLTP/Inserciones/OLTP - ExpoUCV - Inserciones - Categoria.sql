@@ -1,4 +1,4 @@
-INSERT INTO categoria (nb_categoria) VALUES 
+INSERT INTO "expoucv_30514210".categoria (nb_categoria) VALUES 
 ('Tecnología'),        -- ID 1
 ('Salud'),             -- ID 2
 ('Industria Pesada'),  -- ID 3

@@ -1,4 +1,4 @@
-INSERT INTO cliente (nb_cliente, cl_rif, telefono, direccion, email) VALUES 
+INSERT INTO "expoucv_30514210".cliente (nb_cliente, cl_rif, telefono, direccion, email) VALUES 
 
 ('Inversiones Tecnológicas Caracas, C.A.', 'J-301234567', '+58-212-5551234', 'Av. Francisco de Miranda, Torre UCV, Caracas', 'contacto@itcaracas.com.ve'),
 ('Fundación Salud y Vida Valencia', 'G-200987654', '+58-241-4445678', 'Urb. El Viñedo, Edif. Salud, Valencia', 'info@saludvalencia.org.ve'),

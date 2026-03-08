@@ -1,4 +1,4 @@
-INSERT INTO pais (nb_pais) VALUES 
+INSERT INTO "expoucv_30514210".pais (nb_pais) VALUES 
 -- 15 de América (Norte, Centro, Sur y Caribe)
 ('Venezuela'), ('Canadá'), ('Estados Unidos'), ('México'), ('Panamá'), 
 ('Costa Rica'), ('República Dominicana'), ('Colombia'), ('Brasil'), ('Argentina'), 

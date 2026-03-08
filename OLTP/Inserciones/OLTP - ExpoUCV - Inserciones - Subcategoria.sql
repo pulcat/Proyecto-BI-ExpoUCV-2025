@@ -1,4 +1,4 @@
-INSERT INTO subcategoria (nb_subcategoria, cod_categoria) VALUES 
+INSERT INTO "expoucv_30514210".subcategoria (nb_subcategoria, cod_categoria) VALUES 
 ('Desarrollo de Software', 1),
 ('Ciberseguridad', 1),
 ('Equipos de Diagnóstico', 2),
