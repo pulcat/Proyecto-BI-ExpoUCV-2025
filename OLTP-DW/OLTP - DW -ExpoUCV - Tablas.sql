@@ -155,27 +155,27 @@ SET search_path TO EXPOUCV_DW_30514210;
 
 CREATE TABLE IF NOT EXISTS dim_sede (
     sk_sede INTEGER PRIMARY KEY,
-    cod_pais NUMERIC,
+    cod_pais INTEGER,
     nb_pais VARCHAR(100),
-    cod_ciudad NUMERIC,
+    cod_ciudad INTEGER,
     nb_ciudad VARCHAR(100),
-    cod_sede NUMERIC,
+    cod_sede INTEGER,
     nb_sede VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS dim_evento (
     sk_evento INTEGER PRIMARY KEY,
-    cod_tipo_evento NUMERIC ,
+    cod_tipo_evento INTEGER ,
 	nb_tipo_evento VARCHAR (100),
-    cod_evento NUMERIC,
+    cod_evento INTEGER,
     nb_evento VARCHAR(100),
     descripcion VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS dim_visitante (
     sk_visitante INTEGER PRIMARY KEY,
-    cod_visitante NUMERIC,
-	cedula NUMERIC,
+    cod_visitante INTEGER,
+	cedula INTEGER,
     nb_visitante VARCHAR(100),
     sexo VARCHAR(20),
     email VARCHAR(100)
@@ -183,23 +183,23 @@ CREATE TABLE IF NOT EXISTS dim_visitante (
 
 CREATE TABLE IF NOT EXISTS dim_tiempo (
     sk_tiempo INTEGER PRIMARY KEY,
-    cod_anio NUMERIC,
-    cod_trimestre NUMERIC,
+    cod_anio INTEGER,
+    cod_trimestre INTEGER,
     des_trimestre VARCHAR(100),
-    cod_mes NUMERIC,
+    cod_mes INTEGER,
     des_mes VARCHAR(100),
     des_mes_corta VARCHAR(20),
-	cod_semana NUMERIC,
-    cod_dia_anio NUMERIC,
-	cod_dia_mes NUMERIC,
-    cod_dia_semana NUMERIC,
+	cod_semana INTEGER,
+    cod_dia_anio INTEGER,
+	cod_dia_mes INTEGER,
+    cod_dia_semana INTEGER,
     desc_dia_semana VARCHAR(20),
     fecha DATE
 );
 
 CREATE TABLE IF NOT EXISTS dim_cliente (
     sk_cliente INTEGER PRIMARY KEY,
-    cod_cliente NUMERIC,
+    cod_cliente INTEGER,
     cl_rif VARCHAR(100),
     nb_cliente VARCHAR(100),
     telefono VARCHAR(100),
@@ -209,21 +209,21 @@ CREATE TABLE IF NOT EXISTS dim_cliente (
 
 CREATE TABLE IF NOT EXISTS dim_categoria (
     sk_categoria INTEGER PRIMARY KEY,
-    cod_subcategoria NUMERIC,
+    cod_subcategoria INTEGER,
     nb_subcategoria VARCHAR(100),
-    cod_categoria NUMERIC,
+    cod_categoria INTEGER,
     nb_categoria VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS dim_leyenda  (
 	sk_leyenda INTEGER PRIMARY KEY, 
-	cod_leyenda NUMERIC, 
+	cod_leyenda INTEGER, 
 	nb_leyenda VARCHAR
 );
 
 CREATE TABLE IF NOT EXISTS dim_tipo_stand (
 	sk_tipo_stand INTEGER PRIMARY KEY,
-	cod_tipo_stand NUMERIC, 
+	cod_tipo_stand INTEGER, 
 	nb_tipo_stand VARCHAR (100)
 );
 
@@ -233,7 +233,7 @@ CREATE TABLE IF NOT EXISTS fact_evento (
     sk_evento INTEGER,
     sk_sede INTEGER,
     sk_fec_evento INTEGER,
-    cantidad_evento NUMERIC,
+    cantidad_evento INTEGER,
     cantidad_estim_visitantes NUMERIC,
 	meta_ingreso NUMERIC (10,4),
     PRIMARY KEY (sk_evento, sk_sede, sk_fec_evento),
@@ -265,8 +265,8 @@ CREATE TABLE IF NOT EXISTS fact_alquiler (
     sk_fec_alquiler INTEGER,
     sk_tipo_stand INTEGER,
     sk_categoria INTEGER,
-    num_contrato NUMERIC,
-    num_stand NUMERIC,
+    num_contrato INTEGER,
+    num_stand INTEGER,
     m2 NUMERIC(10,4),
     monto NUMERIC(10,4),
     cantidad NUMERIC,

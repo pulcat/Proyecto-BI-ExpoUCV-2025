@@ -430,7 +430,7 @@
     <created_date>2026/03/09 01:01:23.073</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/03/09 01:01:23.073</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -488,6 +488,21 @@
   </connection>
   <order>
     <hop>
+      <from>Entrada dim_evento </from>
+      <to>Stream lookup - evento </to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Text file input</from>
+      <to>Stream lookup - evento </to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Stream lookup - evento </from>
+      <to>Stream lookup - sede</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
       <from>Entrada de dim_sede</from>
       <to>Stream lookup - sede</to>
       <enabled>Y</enabled>
@@ -495,34 +510,39 @@
     <hop>
       <from>Stream lookup - sede</from>
       <to>Stream lookup - tiempo</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Entrada dim_evento </from>
-      <to>Stream lookup - evento</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Text file input</from>
-      <to>Stream lookup - evento</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Stream lookup - evento</from>
-      <to>Stream lookup - sede</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Entrada dim_tiempo</from>
+      <to>clean</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>clean</from>
       <to>Stream lookup - tiempo</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Stream lookup - tiempo</from>
+      <to>Select values</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values</from>
+      <to>Add constants - cantidad_evento</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add constants - cantidad_evento</from>
+      <to>Table output</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Entrada dim_tiempo</name>
+    <name>Entrada de dim_sede</name>
     <type>TableInput</type>
     <description/>
-    <distribute>N</distribute>
+    <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -531,9 +551,9 @@
     </partitioning>
     <connection>Entrada DW</connection>
     <sql>SELECT
-  sk_tiempo
-, fecha
-FROM expoucv_dw_30514210.dim_tiempo
+  sk_sede
+, cod_sede
+FROM expoucv_dw_30514210.dim_sede
 </sql>
     <limit>0</limit>
     <lookup/>
@@ -545,11 +565,11 @@ FROM expoucv_dw_30514210.dim_tiempo
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>sk_tiempo</name>
+        <name>sk_sede</name>
         <length>9</length>
         <precision>0</precision>
-        <origin>Table input</origin>
-        <comments>sk_tiempo</comments>
+        <origin>Entrada de dim_sede</origin>
+        <comments>sk_sede</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -566,16 +586,16 @@ FROM expoucv_dw_30514210.dim_tiempo
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Date</type>
+        <type>BigNumber</type>
         <storagetype>normal</storagetype>
-        <name>fecha</name>
+        <name>cod_sede</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>fecha</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
+        <origin>Entrada de dim_sede</origin>
+        <comments>cod_sede</comments>
+        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol/>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -598,8 +618,8 @@ FROM expoucv_dw_30514210.dim_tiempo
       </output>
     </remotesteps>
     <GUI>
-      <xloc>336</xloc>
-      <yloc>416</yloc>
+      <xloc>352</xloc>
+      <yloc>320</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -689,10 +709,10 @@ FROM expoucv_dw_30514210.dim_evento
     </GUI>
   </step>
   <step>
-    <name>Entrada de dim_sede</name>
+    <name>Entrada dim_tiempo</name>
     <type>TableInput</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -701,9 +721,9 @@ FROM expoucv_dw_30514210.dim_evento
     </partitioning>
     <connection>Entrada DW</connection>
     <sql>SELECT
-  sk_sede
-, cod_sede
-FROM expoucv_dw_30514210.dim_sede
+  sk_tiempo
+, fecha
+FROM expoucv_dw_30514210.dim_tiempo
 </sql>
     <limit>0</limit>
     <lookup/>
@@ -715,11 +735,11 @@ FROM expoucv_dw_30514210.dim_sede
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>sk_sede</name>
+        <name>sk_tiempo</name>
         <length>9</length>
         <precision>0</precision>
-        <origin>Entrada de dim_sede</origin>
-        <comments>sk_sede</comments>
+        <origin>Table input</origin>
+        <comments>sk_tiempo</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -736,16 +756,16 @@ FROM expoucv_dw_30514210.dim_sede
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>BigNumber</type>
+        <type>Date</type>
         <storagetype>normal</storagetype>
-        <name>cod_sede</name>
+        <name>fecha</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Entrada de dim_sede</origin>
-        <comments>cod_sede</comments>
-        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
+        <origin>Table input</origin>
+        <comments>fecha</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -768,8 +788,8 @@ FROM expoucv_dw_30514210.dim_sede
       </output>
     </remotesteps>
     <GUI>
-      <xloc>352</xloc>
-      <yloc>304</yloc>
+      <xloc>256</xloc>
+      <yloc>464</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -824,7 +844,7 @@ FROM expoucv_dw_30514210.dim_sede
     </filters>
     <fields>
       <field>
-        <name>sk_evento</name>
+        <name>cod_evento</name>
         <type>Integer</type>
         <format/>
         <currency>Bs.S.</currency>
@@ -839,7 +859,7 @@ FROM expoucv_dw_30514210.dim_sede
         <repeat>N</repeat>
       </field>
       <field>
-        <name>sk_sede</name>
+        <name>cod_sede</name>
         <type>Integer</type>
         <format/>
         <currency>Bs.S.</currency>
@@ -854,9 +874,9 @@ FROM expoucv_dw_30514210.dim_sede
         <repeat>N</repeat>
       </field>
       <field>
-        <name>sk_fec_evento</name>
-        <type>Integer</type>
-        <format/>
+        <name>fecha_evento</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd</format>
         <currency>Bs.S.</currency>
         <decimal>,</decimal>
         <group>.</group>
@@ -870,11 +890,11 @@ FROM expoucv_dw_30514210.dim_sede
       </field>
       <field>
         <name>cantidad_estim_visitantes</name>
-        <type>Integer</type>
+        <type>Number</type>
         <format/>
         <currency>Bs.S.</currency>
-        <decimal>,</decimal>
-        <group>.</group>
+        <decimal>.</decimal>
+        <group>,</group>
         <nullif>-</nullif>
         <ifnull/>
         <position>-1</position>
@@ -939,7 +959,7 @@ FROM expoucv_dw_30514210.dim_sede
     </GUI>
   </step>
   <step>
-    <name>Stream lookup - sede</name>
+    <name>Stream lookup - evento </name>
     <type>StreamLookup</type>
     <description/>
     <distribute>Y</distribute>
@@ -949,34 +969,16 @@ FROM expoucv_dw_30514210.dim_sede
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <from>Stream lookup - evento</from>
+    <from>Entrada dim_evento </from>
     <input_sorted>N</input_sorted>
     <preserve_memory>Y</preserve_memory>
     <sorted_list>N</sorted_list>
     <integer_pair>N</integer_pair>
     <lookup>
       <key>
-        <name>sk_sede</name>
-        <field>sk_sede</field>
+        <name>cod_evento</name>
+        <field>cod_evento</field>
       </key>
-      <value>
-        <name>meta_ingreso</name>
-        <rename>meta_ingreso</rename>
-        <default/>
-        <type>None</type>
-      </value>
-      <value>
-        <name>cantidad_estim_visitantes</name>
-        <rename>cantidad_estim_visitantes</rename>
-        <default/>
-        <type>None</type>
-      </value>
-      <value>
-        <name>sk_fec_evento</name>
-        <rename>sk_fec_evento</rename>
-        <default/>
-        <type>None</type>
-      </value>
       <value>
         <name>sk_evento</name>
         <rename>sk_evento</rename>
@@ -994,7 +996,49 @@ FROM expoucv_dw_30514210.dim_sede
     </remotesteps>
     <GUI>
       <xloc>560</xloc>
-      <yloc>304</yloc>
+      <yloc>192</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Stream lookup - sede</name>
+    <type>StreamLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <from>Entrada de dim_sede</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>Y</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>cod_sede</name>
+        <field>cod_sede</field>
+      </key>
+      <value>
+        <name>sk_sede</name>
+        <rename>sk_sede</rename>
+        <default/>
+        <type>None</type>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>320</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1009,37 +1053,19 @@ FROM expoucv_dw_30514210.dim_sede
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <from>Stream lookup - sede</from>
+    <from>clean</from>
     <input_sorted>N</input_sorted>
     <preserve_memory>Y</preserve_memory>
     <sorted_list>N</sorted_list>
     <integer_pair>N</integer_pair>
     <lookup>
       <key>
-        <name>sk_tiempo</name>
-        <field>sk_fec_evento</field>
+        <name>fecha_evento</name>
+        <field>fecha</field>
       </key>
       <value>
-        <name>cantidad_estim_visitantes</name>
-        <rename>cantidad_estim_visitantes</rename>
-        <default/>
-        <type>None</type>
-      </value>
-      <value>
-        <name>meta_ingreso</name>
-        <rename>meta_ingreso</rename>
-        <default/>
-        <type>None</type>
-      </value>
-      <value>
-        <name>sk_sede</name>
-        <rename>sk_sede</rename>
-        <default/>
-        <type>None</type>
-      </value>
-      <value>
-        <name>sk_evento</name>
-        <rename>sk_evento</rename>
+        <name>sk_tiempo</name>
+        <rename>sk_tiempo</rename>
         <default/>
         <type>None</type>
       </value>
@@ -1054,13 +1080,13 @@ FROM expoucv_dw_30514210.dim_sede
     </remotesteps>
     <GUI>
       <xloc>560</xloc>
-      <yloc>416</yloc>
+      <yloc>464</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>Stream lookup - evento</name>
-    <type>StreamLookup</type>
+    <name>clean</name>
+    <type>SelectValues</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -1069,41 +1095,51 @@ FROM expoucv_dw_30514210.dim_sede
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <from>Text file input</from>
-    <input_sorted>N</input_sorted>
-    <preserve_memory>Y</preserve_memory>
-    <sorted_list>N</sorted_list>
-    <integer_pair>N</integer_pair>
-    <lookup>
-      <key>
-        <name>sk_evento</name>
-        <field>sk_evento</field>
-      </key>
-      <value>
-        <name>sk_sede</name>
-        <rename>sk_sede</rename>
-        <default/>
-        <type>Integer</type>
-      </value>
-      <value>
-        <name>sk_fec_evento</name>
-        <rename>sk_fec_evento</rename>
-        <default/>
+    <fields>
+      <field>
+        <name>sk_tiempo</name>
+        <rename/>
+      </field>
+      <field>
+        <name>fecha</name>
+        <rename/>
+      </field>
+      <select_unspecified>N</select_unspecified>
+      <meta>
+        <name>sk_tiempo</name>
+        <rename>sk_tiempo</rename>
+        <type>None</type>
+        <length>9</length>
+        <precision>0</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>fecha</name>
+        <rename>fecha</rename>
         <type>Date</type>
-      </value>
-      <value>
-        <name>cantidad_estim_visitantes</name>
-        <rename>cantidad_estim_visitantes</rename>
-        <default/>
-        <type>Integer</type>
-      </value>
-      <value>
-        <name>meta_ingreso</name>
-        <rename>meta_ingreso</rename>
-        <default/>
-        <type>Number</type>
-      </value>
-    </lookup>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask>yyyy-MM-dd</conversion_mask>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+    </fields>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -1113,8 +1149,163 @@ FROM expoucv_dw_30514210.dim_sede
       </output>
     </remotesteps>
     <GUI>
-      <xloc>568</xloc>
-      <yloc>192</yloc>
+      <xloc>416</xloc>
+      <yloc>464</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Select values</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>sk_evento</name>
+        <rename/>
+      </field>
+      <field>
+        <name>sk_sede</name>
+        <rename/>
+      </field>
+      <field>
+        <name>sk_tiempo</name>
+        <rename/>
+      </field>
+      <field>
+        <name>cantidad_estim_visitantes</name>
+        <rename/>
+      </field>
+      <field>
+        <name>meta_ingreso</name>
+        <rename/>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>760</xloc>
+      <yloc>464</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Add constants - cantidad_evento</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>cantidad_evento</name>
+        <type>Integer</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>1</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>960</xloc>
+      <yloc>464</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Table output</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Entrada DW</connection>
+    <schema>expoucv_dw_30514210</schema>
+    <table>fact_evento</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>sk_evento</column_name>
+        <stream_name>sk_evento</stream_name>
+      </field>
+      <field>
+        <column_name>sk_sede</column_name>
+        <stream_name>sk_sede</stream_name>
+      </field>
+      <field>
+        <column_name>sk_fec_evento</column_name>
+        <stream_name>sk_tiempo</stream_name>
+      </field>
+      <field>
+        <column_name>cantidad_estim_visitantes</column_name>
+        <stream_name>cantidad_estim_visitantes</stream_name>
+      </field>
+      <field>
+        <column_name>meta_ingreso</column_name>
+        <stream_name>meta_ingreso</stream_name>
+      </field>
+      <field>
+        <column_name>cantidad_evento</column_name>
+        <stream_name>cantidad_evento</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1104</xloc>
+      <yloc>464</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
