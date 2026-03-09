@@ -247,7 +247,7 @@ CREATE TABLE IF NOT EXISTS fact_visita (
     sk_visitante INTEGER,
     sk_fec_entrada INTEGER,
     sk_leyenda_estrellas INTEGER,
-	num_entrada NUMERIC,
+	num_entrada INTEGER,
     hora_entrada TIMESTAMP,
     cantidad_visita NUMERIC,
     calificacion VARCHAR(50),
