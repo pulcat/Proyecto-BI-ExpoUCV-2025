@@ -270,7 +270,7 @@ CREATE TABLE IF NOT EXISTS fact_alquiler (
     m2 NUMERIC(10,4),
     monto NUMERIC(10,4),
     cantidad NUMERIC,
-    PRIMARY KEY (sk_evento, sk_cliente, sk_fec_alquiler, sk_tipo_stand, sk_categoria, num_contrato, num_stand),
+    PRIMARY KEY (sk_evento, sk_cliente, sk_fec_alquiler, sk_tipo_stand, sk_categoria, num_stand),
     FOREIGN KEY (sk_evento) REFERENCES dim_evento(sk_evento),
     FOREIGN KEY (sk_cliente) REFERENCES dim_cliente (sk_cliente),
     FOREIGN KEY (sk_fec_alquiler) REFERENCES dim_tiempo(sk_tiempo),
