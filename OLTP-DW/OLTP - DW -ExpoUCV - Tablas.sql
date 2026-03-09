@@ -154,7 +154,7 @@ SET search_path TO EXPOUCV_DW_30514210;
 
 
 CREATE TABLE IF NOT EXISTS dim_sede (
-    sk_sede NUMERIC PRIMARY KEY,
+    sk_sede INTEGER PRIMARY KEY,
     cod_pais NUMERIC,
     nb_pais VARCHAR(100),
     cod_ciudad NUMERIC,
@@ -164,7 +164,7 @@ CREATE TABLE IF NOT EXISTS dim_sede (
 );
 
 CREATE TABLE IF NOT EXISTS dim_evento (
-    sk_evento NUMERIC PRIMARY KEY,
+    sk_evento INTEGER PRIMARY KEY,
     cod_tipo_evento NUMERIC ,
 	nb_tipo_evento VARCHAR (100),
     cod_evento NUMERIC,
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS dim_evento (
 );
 
 CREATE TABLE IF NOT EXISTS dim_visitante (
-    sk_visitante NUMERIC PRIMARY KEY,
+    sk_visitante INTEGER PRIMARY KEY,
     cod_visitante NUMERIC,
 	cedula NUMERIC,
     nb_visitante VARCHAR(100),
@@ -182,7 +182,7 @@ CREATE TABLE IF NOT EXISTS dim_visitante (
 );
 
 CREATE TABLE IF NOT EXISTS dim_tiempo (
-    sk_tiempo NUMERIC PRIMARY KEY,
+    sk_tiempo INTEGER PRIMARY KEY,
     cod_anio NUMERIC,
     cod_trimestre NUMERIC,
     des_trimestre VARCHAR(100),
@@ -198,7 +198,7 @@ CREATE TABLE IF NOT EXISTS dim_tiempo (
 );
 
 CREATE TABLE IF NOT EXISTS dim_cliente (
-    sk_cliente NUMERIC PRIMARY KEY,
+    sk_cliente INTEGER PRIMARY KEY,
     cod_cliente NUMERIC,
     cl_rif VARCHAR(20),
     nb_cliente VARCHAR(100),
@@ -208,7 +208,7 @@ CREATE TABLE IF NOT EXISTS dim_cliente (
 );
 
 CREATE TABLE IF NOT EXISTS dim_categoria (
-    sk_categoria NUMERIC PRIMARY KEY,
+    sk_categoria INTEGER PRIMARY KEY,
     cod_subcategoria NUMERIC,
     nb_subcategoria VARCHAR(100),
     cod_categoria NUMERIC,
@@ -216,13 +216,13 @@ CREATE TABLE IF NOT EXISTS dim_categoria (
 );
 
 CREATE TABLE IF NOT EXISTS dim_leyenda  (
-	sk_leyenda NUMERIC PRIMARY KEY, 
+	sk_leyenda INTEGER PRIMARY KEY, 
 	cod_leyenda NUMERIC, 
 	nb_leyenda VARCHAR
 );
 
 CREATE TABLE IF NOT EXISTS dim_tipo_stand (
-	sk_tipo_stand NUMERIC PRIMARY KEY,
+	sk_tipo_stand INTEGER PRIMARY KEY,
 	cod_tipo_stand NUMERIC, 
 	nb_tipo_stand VARCHAR (100)
 );
@@ -230,9 +230,9 @@ CREATE TABLE IF NOT EXISTS dim_tipo_stand (
 --TABLAS DE HECHOS
 
 CREATE TABLE IF NOT EXISTS fact_evento (
-    sk_evento NUMERIC,
-    sk_sede NUMERIC,
-    sk_fec_evento NUMERIC,
+    sk_evento INTEGER,
+    sk_sede INTEGER,
+    sk_fec_evento INTEGER,
     cantidad_evento NUMERIC,
     cantidad_estim_visitantes NUMERIC,
 	meta_ingreso NUMERIC (10,4),
@@ -243,10 +243,10 @@ CREATE TABLE IF NOT EXISTS fact_evento (
 );
 
 CREATE TABLE IF NOT EXISTS fact_visita (
-	sk_evento NUMERIC,
-    sk_visitante NUMERIC,
-    sk_fec_entrada NUMERIC,
-    sk_leyenda_estrellas NUMERIC,
+	sk_evento INTEGER,
+    sk_visitante INTEGER,
+    sk_fec_entrada INTEGER,
+    sk_leyenda_estrellas INTEGER,
 	num_entrada NUMERIC,
     hora_entrada TIMESTAMP,
     cantidad_visita NUMERIC,
@@ -260,11 +260,11 @@ CREATE TABLE IF NOT EXISTS fact_visita (
 );
 
 CREATE TABLE IF NOT EXISTS fact_alquiler (
-    sk_evento NUMERIC,
-	sk_cliente NUMERIC, 
-    sk_fec_alquiler NUMERIC,
-    sk_tipo_stand NUMERIC,
-    sk_categoria NUMERIC,
+    sk_evento INTEGER,
+	sk_cliente INTEGER, 
+    sk_fec_alquiler INTEGER,
+    sk_tipo_stand INTEGER,
+    sk_categoria INTEGER,
     num_contrato NUMERIC,
     num_stand NUMERIC,
     m2 NUMERIC(10,4),
@@ -279,8 +279,8 @@ CREATE TABLE IF NOT EXISTS fact_alquiler (
 );
 
 CREATE TABLE IF NOT EXISTS fact_evento_stand (
-    sk_evento NUMERIC,
-	sk_tipo_stand NUMERIC,
+    sk_evento INTEGER,
+	sk_tipo_stand INTEGER,
 	cantidad_estimada NUMERIC,
 	mt2 NUMERIC(10,4),
 	precio NUMERIC,
