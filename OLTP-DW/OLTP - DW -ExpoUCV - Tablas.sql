@@ -200,9 +200,9 @@ CREATE TABLE IF NOT EXISTS dim_tiempo (
 CREATE TABLE IF NOT EXISTS dim_cliente (
     sk_cliente NUMERIC PRIMARY KEY,
     cod_cliente NUMERIC,
-    cl_rif VARCHAR(20),
+    cl_rif VARCHAR(100),
     nb_cliente VARCHAR(100),
-    telefono VARCHAR(20),
+    telefono VARCHAR(100),
     direccion VARCHAR(200),
     email VARCHAR(100)
 );
