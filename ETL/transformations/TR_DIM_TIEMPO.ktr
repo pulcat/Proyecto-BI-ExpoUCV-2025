@@ -430,7 +430,7 @@
     <created_date>2026/03/08 18:52:22.801</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/03/08 18:52:22.801</modified_date>
-    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -440,10 +440,10 @@
     <server>localhost</server>
     <type>POSTGRESQL</type>
     <access>Native</access>
-    <database>ExpoUCV</database>
-    <port>5432</port>
+    <database>BI</database>
+    <port>5434</port>
     <username>postgres</username>
-    <password>Encrypted 2be98afc86aa7f2e4cb79ce218cc1fb8f</password>
+    <password>Encrypted 2be98afc86aa7f2e4bc11a77cd697a288</password>
     <servername/>
     <data_tablespace/>
     <index_tablespace/>
@@ -462,7 +462,7 @@
       </attribute>
       <attribute>
         <code>PORT_NUMBER</code>
-        <attribute>5432</attribute>
+        <attribute>5434</attribute>
       </attribute>
       <attribute>
         <code>PRESERVE_RESERVED_WORD_CASE</code>
@@ -519,12 +519,12 @@
     </hop>
     <hop>
       <from>Mapear descripcion trimestre </from>
-      <to>Select values</to>
+      <to>Filtrar Valores</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Select values</from>
-      <to>Table output</to>
+      <from>Filtrar Valores</from>
+      <to>Cargar dim_tiempo</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -1019,7 +1019,7 @@
     </GUI>
   </step>
   <step>
-    <name>Select values</name>
+    <name>Filtrar Valores</name>
     <type>SelectValues</type>
     <description/>
     <distribute>Y</distribute>
@@ -1032,39 +1032,51 @@
     <fields>
       <field>
         <name>sk_tiempo</name>
+        <rename/>
       </field>
       <field>
         <name>fecha</name>
+        <rename/>
       </field>
       <field>
         <name>cod_anio</name>
+        <rename/>
       </field>
       <field>
         <name>cod_mes</name>
+        <rename/>
       </field>
       <field>
         <name>cod_dia_anio</name>
+        <rename/>
       </field>
       <field>
         <name>cod_dia_mes</name>
+        <rename/>
       </field>
       <field>
         <name>cod_dia_semana</name>
+        <rename/>
       </field>
       <field>
         <name>cod_semana</name>
+        <rename/>
       </field>
       <field>
         <name>cod_trimestre</name>
+        <rename/>
       </field>
       <field>
         <name>des_mes</name>
+        <rename/>
       </field>
       <field>
         <name>des_mes_corta</name>
+        <rename/>
       </field>
       <field>
         <name>des_trimestre</name>
+        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
       <meta>
@@ -1287,8 +1299,8 @@
     </GUI>
   </step>
   <step>
-    <name>Table output</name>
-    <type>TableOutput</type>
+    <name>Cargar dim_tiempo</name>
+    <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -1298,72 +1310,144 @@
       <schema_name/>
     </partitioning>
     <connection>Salida DW</connection>
-    <schema>expoucv_dw_30514210</schema>
-    <table>dim_tiempo</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>sk_tiempo</column_name>
-        <stream_name>sk_tiempo</stream_name>
-      </field>
-      <field>
-        <column_name>fecha</column_name>
-        <stream_name>fecha</stream_name>
-      </field>
-      <field>
-        <column_name>cod_anio</column_name>
-        <stream_name>cod_anio</stream_name>
-      </field>
-      <field>
-        <column_name>cod_mes</column_name>
-        <stream_name>cod_mes</stream_name>
-      </field>
-      <field>
-        <column_name>cod_dia_anio</column_name>
-        <stream_name>cod_dia_anio</stream_name>
-      </field>
-      <field>
-        <column_name>cod_dia_mes</column_name>
-        <stream_name>cod_dia_mes</stream_name>
-      </field>
-      <field>
-        <column_name>cod_dia_semana</column_name>
-        <stream_name>cod_dia_semana</stream_name>
-      </field>
-      <field>
-        <column_name>cod_semana</column_name>
-        <stream_name>cod_semana</stream_name>
-      </field>
-      <field>
-        <column_name>cod_trimestre</column_name>
-        <stream_name>cod_trimestre</stream_name>
-      </field>
-      <field>
-        <column_name>des_mes</column_name>
-        <stream_name>des_mes</stream_name>
-      </field>
-      <field>
-        <column_name>des_mes_corta</column_name>
-        <stream_name>des_mes_corta</stream_name>
-      </field>
-      <field>
-        <column_name>des_trimestre</column_name>
-        <stream_name>des_trimestre</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>expoucv_dw_30514210</schema>
+      <table>dim_tiempo</table>
+      <key>
+        <name>sk_tiempo</name>
+        <field>sk_tiempo</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>fecha</name>
+        <field>fecha</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_anio</name>
+        <field>cod_anio</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_mes</name>
+        <field>cod_mes</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_dia_anio</name>
+        <field>cod_dia_anio</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_dia_mes</name>
+        <field>cod_dia_mes</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_dia_semana</name>
+        <field>cod_dia_semana</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_semana</name>
+        <field>cod_semana</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>cod_trimestre</name>
+        <field>cod_trimestre</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>des_mes</name>
+        <field>des_mes</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>des_mes_corta</name>
+        <field>des_mes_corta</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>des_trimestre</name>
+        <field>des_trimestre</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>sk_tiempo</name>
+        <rename>sk_tiempo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>fecha</name>
+        <rename>fecha</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_anio</name>
+        <rename>cod_anio</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_mes</name>
+        <rename>cod_mes</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_dia_anio</name>
+        <rename>cod_dia_anio</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_dia_mes</name>
+        <rename>cod_dia_mes</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_dia_semana</name>
+        <rename>cod_dia_semana</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_semana</name>
+        <rename>cod_semana</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_trimestre</name>
+        <rename>cod_trimestre</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_mes</name>
+        <rename>des_mes</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_mes_corta</name>
+        <rename>des_mes_corta</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_trimestre</name>
+        <rename>des_trimestre</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -1374,7 +1458,7 @@
     </remotesteps>
     <GUI>
       <xloc>208</xloc>
-      <yloc>336</yloc>
+      <yloc>320</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

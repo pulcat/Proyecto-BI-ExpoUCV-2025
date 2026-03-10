@@ -430,7 +430,7 @@
     <created_date>2026/03/08 23:49:50.959</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/03/08 23:49:50.959</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -440,10 +440,10 @@
     <server>localhost</server>
     <type>POSTGRESQL</type>
     <access>Native</access>
-    <database>ExpoUCV</database>
-    <port>5432</port>
+    <database>BI</database>
+    <port>5434</port>
     <username>postgres</username>
-    <password>Encrypted 2be98afc86aa7f2e4cb79ce218cc1fb8f</password>
+    <password>Encrypted 2be98afc86aa7f2e4bc11a77cd697a288</password>
     <servername/>
     <data_tablespace/>
     <index_tablespace/>
@@ -462,7 +462,7 @@
       </attribute>
       <attribute>
         <code>PORT_NUMBER</code>
-        <attribute>5432</attribute>
+        <attribute>5434</attribute>
       </attribute>
       <attribute>
         <code>PRESERVE_RESERVED_WORD_CASE</code>
@@ -491,10 +491,10 @@
     <server>localhost</server>
     <type>POSTGRESQL</type>
     <access>Native</access>
-    <database>ExpoUCV</database>
-    <port>5432</port>
+    <database>BI</database>
+    <port>5434</port>
     <username>postgres</username>
-    <password>Encrypted 2be98afc86aa7f2e4cb79ce218cc1fb8f</password>
+    <password>Encrypted 2be98afc86aa7f2e4bc11a77cd697a288</password>
     <servername/>
     <data_tablespace/>
     <index_tablespace/>
@@ -513,7 +513,7 @@
       </attribute>
       <attribute>
         <code>PORT_NUMBER</code>
-        <attribute>5432</attribute>
+        <attribute>5434</attribute>
       </attribute>
       <attribute>
         <code>PRESERVE_RESERVED_WORD_CASE</code>
@@ -544,7 +544,7 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Fuente de tabla evento</from>
+      <from>Evento</from>
       <to>lookup evento-tipo_evento</to>
       <enabled>Y</enabled>
     </hop>
@@ -560,12 +560,12 @@
     </hop>
     <hop>
       <from>Generar SK</from>
-      <to>Table output</to>
+      <to>Cargar dim_evento</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Fuente de tabla evento</name>
+    <name>Evento</name>
     <type>TableInput</type>
     <description/>
     <distribute>Y</distribute>
@@ -596,7 +596,7 @@ FROM expoucv_30514210.evento
         <name>cod_evento</name>
         <length>9</length>
         <precision>0</precision>
-        <origin>Table input</origin>
+        <origin>Fuente de tabla evento</origin>
         <comments>cod_evento</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
@@ -609,7 +609,7 @@ FROM expoucv_30514210.evento
         <sort_descending>N</sort_descending>
         <output_padding>N</output_padding>
         <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>es_VE</date_format_locale>
+        <date_format_locale>es_CO</date_format_locale>
         <date_format_timezone>America/Caracas</date_format_timezone>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
@@ -619,7 +619,7 @@ FROM expoucv_30514210.evento
         <name>nb_evento</name>
         <length>100</length>
         <precision>-1</precision>
-        <origin>Table input</origin>
+        <origin>Fuente de tabla evento</origin>
         <comments>nb_evento</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -632,7 +632,7 @@ FROM expoucv_30514210.evento
         <sort_descending>N</sort_descending>
         <output_padding>N</output_padding>
         <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>es_VE</date_format_locale>
+        <date_format_locale>es_CO</date_format_locale>
         <date_format_timezone>America/Caracas</date_format_timezone>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
@@ -642,7 +642,7 @@ FROM expoucv_30514210.evento
         <name>descripcion</name>
         <length>2147483647</length>
         <precision>-1</precision>
-        <origin>Table input</origin>
+        <origin>Fuente de tabla evento</origin>
         <comments>descripcion</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
@@ -655,7 +655,7 @@ FROM expoucv_30514210.evento
         <sort_descending>N</sort_descending>
         <output_padding>N</output_padding>
         <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>es_VE</date_format_locale>
+        <date_format_locale>es_CO</date_format_locale>
         <date_format_timezone>America/Caracas</date_format_timezone>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
@@ -665,7 +665,7 @@ FROM expoucv_30514210.evento
         <name>cod_tipo_evento</name>
         <length>9</length>
         <precision>0</precision>
-        <origin>Table input</origin>
+        <origin>Fuente de tabla evento</origin>
         <comments>cod_tipo_evento</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
@@ -678,7 +678,7 @@ FROM expoucv_30514210.evento
         <sort_descending>N</sort_descending>
         <output_padding>N</output_padding>
         <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>es_VE</date_format_locale>
+        <date_format_locale>es_CO</date_format_locale>
         <date_format_timezone>America/Caracas</date_format_timezone>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
@@ -783,8 +783,8 @@ FROM expoucv_30514210.tipo_evento
     </GUI>
   </step>
   <step>
-    <name>lookup evento-tipo_evento</name>
-    <type>StreamLookup</type>
+    <name>Generar SK</name>
+    <type>Sequence</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -793,23 +793,16 @@ FROM expoucv_30514210.tipo_evento
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <from>Fuente de tabla tipo_evento</from>
-    <input_sorted>N</input_sorted>
-    <preserve_memory>Y</preserve_memory>
-    <sorted_list>N</sorted_list>
-    <integer_pair>N</integer_pair>
-    <lookup>
-      <key>
-        <name>cod_tipo_evento</name>
-        <field>cod_tipo_evento</field>
-      </key>
-      <value>
-        <name>nb_tipo_evento</name>
-        <rename>nb_tipo_evento</rename>
-        <default/>
-        <type>None</type>
-      </value>
-    </lookup>
+    <valuename>sk_evento</valuename>
+    <use_database>N</use_database>
+    <connection/>
+    <schema/>
+    <seqname>SEQ_</seqname>
+    <use_counter>Y</use_counter>
+    <counter_name/>
+    <start_at>1</start_at>
+    <increment_by>1</increment_by>
+    <max_value>999999999</max_value>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -819,8 +812,8 @@ FROM expoucv_30514210.tipo_evento
       </output>
     </remotesteps>
     <GUI>
-      <xloc>400</xloc>
-      <yloc>96</yloc>
+      <xloc>600</xloc>
+      <yloc>240</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -867,8 +860,8 @@ FROM expoucv_30514210.tipo_evento
     </GUI>
   </step>
   <step>
-    <name>Generar SK</name>
-    <type>Sequence</type>
+    <name>lookup evento-tipo_evento</name>
+    <type>StreamLookup</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -877,16 +870,23 @@ FROM expoucv_30514210.tipo_evento
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <valuename>sk_evento</valuename>
-    <use_database>N</use_database>
-    <connection/>
-    <schema/>
-    <seqname>SEQ_</seqname>
-    <use_counter>Y</use_counter>
-    <counter_name/>
-    <start_at>1</start_at>
-    <increment_by>1</increment_by>
-    <max_value>999999999</max_value>
+    <from>Fuente de tabla tipo_evento</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>Y</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>cod_tipo_evento</name>
+        <field>cod_tipo_evento</field>
+      </key>
+      <value>
+        <name>nb_tipo_evento</name>
+        <rename>nb_tipo_evento</rename>
+        <default/>
+        <type>None</type>
+      </value>
+    </lookup>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -896,14 +896,14 @@ FROM expoucv_30514210.tipo_evento
       </output>
     </remotesteps>
     <GUI>
-      <xloc>600</xloc>
-      <yloc>240</yloc>
+      <xloc>400</xloc>
+      <yloc>96</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>Table output</name>
-    <type>TableOutput</type>
+    <name>Cargar dim_evento</name>
+    <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -913,48 +913,48 @@ FROM expoucv_30514210.tipo_evento
       <schema_name/>
     </partitioning>
     <connection>Salida DW</connection>
-    <schema>expoucv_dw_30514210</schema>
-    <table>dim_evento</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>cod_evento</column_name>
-        <stream_name>cod_evento</stream_name>
-      </field>
-      <field>
-        <column_name>nb_evento</column_name>
-        <stream_name>nb_evento</stream_name>
-      </field>
-      <field>
-        <column_name>descripcion</column_name>
-        <stream_name>descripcion</stream_name>
-      </field>
-      <field>
-        <column_name>cod_tipo_evento</column_name>
-        <stream_name>cod_tipo_evento</stream_name>
-      </field>
-      <field>
-        <column_name>nb_tipo_evento</column_name>
-        <stream_name>nb_tipo_evento</stream_name>
-      </field>
-      <field>
-        <column_name>sk_evento</column_name>
-        <stream_name>sk_evento</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>expoucv_dw_30514210</schema>
+      <table>dim_evento</table>
+      <key>
+        <name>cod_evento</name>
+        <field>cod_evento</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>cod_evento</name>
+        <rename>cod_evento</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>nb_evento</name>
+        <rename>nb_evento</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>descripcion</name>
+        <rename>descripcion</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>cod_tipo_evento</name>
+        <rename>cod_tipo_evento</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>nb_tipo_evento</name>
+        <rename>nb_tipo_evento</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>sk_evento</name>
+        <rename>sk_evento</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
