@@ -571,6 +571,75 @@
     </hop>
   </order>
   <step>
+    <name>Generar fact_evento_stand</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Salida DW</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>expoucv_dw_30514210</schema>
+      <table>fact_evento_stand</table>
+      <key>
+        <name>sk_evento</name>
+        <field>sk_evento</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>sk_tipo_stand</name>
+        <field>sk_tipo_stand</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>sk_evento</name>
+        <rename>sk_evento</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>sk_tipo_stand</name>
+        <rename>sk_tipo_stand</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>cantidad_estimada</name>
+        <rename>cantidad_estimada</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>mt2</name>
+        <rename>mt2</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>precio</name>
+        <rename>precio</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>640</xloc>
+      <yloc>192</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
     <name>Select values</name>
     <type>SelectValues</type>
     <description/>
@@ -584,15 +653,12 @@
     <fields>
       <field>
         <name>sk_evento</name>
-        <rename/>
       </field>
       <field>
         <name>sk_tipo_stand</name>
-        <rename/>
       </field>
       <field>
         <name>cantidad_estimada</name>
-        <rename/>
       </field>
       <field>
         <name>mts2</name>
@@ -600,7 +666,6 @@
       </field>
       <field>
         <name>precio</name>
-        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
@@ -1014,93 +1079,6 @@
     <GUI>
       <xloc>544</xloc>
       <yloc>64</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Generar fact_evento_stand</name>
-    <type>InsertUpdate</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Salida DW</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>expoucv_dw_30514210</schema>
-      <table>fact_evento_stand</table>
-      <key>
-        <name>sk_evento</name>
-        <field>sk_evento</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <key>
-        <name>sk_tipo_stand</name>
-        <field>sk_tipo_stand</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <key>
-        <name>cantidad_estimada</name>
-        <field>cantidad_estimada</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <key>
-        <name>mt2</name>
-        <field>mt2</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <key>
-        <name>precio</name>
-        <field>precio</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>sk_evento</name>
-        <rename>sk_evento</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>sk_tipo_stand</name>
-        <rename>sk_tipo_stand</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>cantidad_estimada</name>
-        <rename>cantidad_estimada</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>mt2</name>
-        <rename>mt2</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>precio</name>
-        <rename>precio</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>640</xloc>
-      <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
